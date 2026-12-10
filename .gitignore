@@ -1,0 +1,14 @@
+/site/
+/node_modules/
+/.vercel/
+/coverage/
+/test-results/
+/playwright-report/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/.venv/
+/__pycache__/
+__pycache__/
