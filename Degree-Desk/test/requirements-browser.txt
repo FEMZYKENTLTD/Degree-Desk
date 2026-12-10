@@ -1,2 +1,0 @@
-# Optional release QA only. The app, build, and CI have no package dependencies.
-playwright==1.65.3
