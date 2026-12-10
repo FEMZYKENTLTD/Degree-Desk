@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f3ee">
+  <meta name="description" content="Convert Celsius, Fahrenheit and Kelvin in a private, browser-based temperature workbench.">
+  <title>Degree Desk — Temperature Workbench</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the converter</a>
+  <header class="topbar shell">
+    <a class="brand" href="./" aria-label="Degree Desk home">
+      <img src="./assets/mark.svg" width="39" height="39" alt="">
+      <span><strong>Degree Desk</strong><small>MEASURE SERIES / 01</small></span>
+    </a>
+    <nav aria-label="Jump to section">
+      <a href="#recent">Recents</a>
+      <a href="#reference">Reference</a>
+    </nav>
+  </header>
+  <main class="shell" id="main-content" tabindex="-1">
+    <header class="intro">
+      <div>
+        <p class="eyebrow intro-kicker"><span></span> Instrument 01 / Thermal</p>
+        <h1>Temperature <em>workbench.</em></h1>
+        <p>Convert a reading or compare a change across three temperature scales.</p>
+      </div>
+      <div class="scale-index" role="group" aria-label="Celsius, Fahrenheit, and Kelvin supported">
+        <span class="eyebrow">Supported scales</span>
+        <span class="scale-codes" aria-hidden="true">°C <i></i> °F <i></i> K</span>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <section class="card controls" aria-labelledby="converter-heading">
+        <header class="card-heading">
+          <div><p class="eyebrow">01 / Input</p><h2 id="converter-heading">Set the input</h2></div>
+          <span class="on-device"><i></i> On-device</span>
+        </header>
+        <p id="script-note" class="fallback">Enable JavaScript to use the workbench.</p>
+        <form id="converter" novalidate>
+          <fieldset id="controls" disabled>
+            <legend class="sr-only">Conversion controls</legend>
+            <fieldset class="mode-field">
+              <legend>Measurement</legend>
+              <div class="mode-tabs">
+                <input class="sr-only" id="reading" type="radio" name="mode" value="reading" checked>
+                <label for="reading">Reading</label>
+                <input class="sr-only" id="difference" type="radio" name="mode" value="difference">
+                <label for="difference">Difference</label>
+              </div>
+            </fieldset>
+            <div class="amount-row">
+              <div>
+                <label id="amount-label" for="temperature">Temperature</label>
+                <div class="amount-box">
+                  <input id="temperature" type="text" value="36" inputmode="decimal" required
+                    spellcheck="false" autocomplete="off" aria-describedby="input-help input-error">
+                  <span id="input-unit" aria-hidden="true">°C</span>
+                </div>
+              </div>
+              <div>
+                <label for="precision">Precision</label>
+                <select id="precision">
+                  <option value="0">0 places</option><option value="1">1 place</option>
+                  <option value="2" selected>2 places</option><option value="3">3 places</option>
+                  <option value="4">4 places</option><option value="5">5 places</option>
+                  <option value="6">6 places</option>
+                </select>
+              </div>
+            </div>
+            <p class="input-help" id="input-help">Decimals, negatives, and scientific notation.</p>
+            <div class="scale-row">
+              <div>
+                <label for="from-scale">From</label>
+                <select id="from-scale" aria-describedby="input-error">
+                  <option value="C" selected>Celsius (°C)</option>
+                  <option value="F">Fahrenheit (°F)</option>
+                  <option value="K">Kelvin (K)</option>
+                </select>
+              </div>
+              <button type="button" id="swap" class="swap" aria-label="Swap temperature scales"
+                title="Swap scales">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>
+                </svg>
+              </button>
+              <div>
+                <label for="to-scale">To</label>
+                <select id="to-scale" aria-describedby="input-error">
+                  <option value="C">Celsius (°C)</option>
+                  <option value="F" selected>Fahrenheit (°F)</option>
+                  <option value="K">Kelvin (K)</option>
+                </select>
+              </div>
+            </div>
+            <p id="input-error" class="error" role="status"></p>
+            <button type="submit" class="primary">Convert <span aria-hidden="true">↗</span></button>
+            <p class="control-note">Live preview. Convert saves to Recents.</p>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="card readout" aria-labelledby="readout-heading" data-state="idle">
+        <header class="card-heading">
+          <div><p class="eyebrow">02 / Output</p><h2 id="readout-heading">Live readout</h2></div>
+          <button type="button" id="copy" class="outline-button" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="12" rx="2"/>
+              <path d="M16 4H6a2 2 0 0 0-2 2v10"/>
+            </svg> Copy
+          </button>
+        </header>
+        <div class="result-block">
+          <p id="calculation-label" class="eyebrow result-label">Awaiting input</p>
+          <output id="result" for="reading difference temperature from-scale to-scale precision" aria-atomic="true">
+            <span id="result-value">—</span> <span id="result-unit">°F</span>
+          </output>
+          <p id="copy-status" role="status" class="action-status"></p>
+        </div>
+        <div class="rule-line">
+          <span class="eyebrow">Applied rule</span>
+          <code id="rule">F = C × 9/5 + 32</code>
+        </div>
+        <div id="reading-context" class="context">
+          <div class="context-top">
+            <span class="eyebrow">Celsius reference</span>
+            <p id="rail-label">−50 to 110 °C</p>
+          </div>
+          <svg class="rail" viewBox="0 0 480 47" aria-hidden="true">
+            <defs><linearGradient id="thermal-gradient"><stop stop-color="#80a8fb"/>
+              <stop offset=".54" stop-color="#7cdfd1"/><stop offset="1" stop-color="#edb47f"/>
+            </linearGradient></defs>
+            <rect x="10" y="12" width="460" height="4" rx="2" fill="url(#thermal-gradient)"/>
+            <g class="ticks">
+              <path d="M10 22v5m144-5v5m144-5v5m172-5v5"/>
+              <text x="10" y="42">−50</text><text x="154" y="42" text-anchor="middle">0</text>
+              <text x="298" y="42" text-anchor="middle">50</text>
+              <text x="470" y="42" text-anchor="end">110 °C</text>
+            </g>
+            <circle id="rail-marker" cx="10" cy="14" r="7" visibility="hidden"/>
+          </svg>
+        </div>
+        <div id="difference-context" class="context difference-context" hidden>
+          <span class="eyebrow">Interval only</span>
+          <p>0 Δ°C stays 0 Δ°F. A difference uses the scale factor, not the offset.</p>
+        </div>
+      </section>
+
+      <section id="recent" class="card recent" aria-labelledby="recent-heading">
+        <header class="card-heading">
+          <div><p class="eyebrow">03 / Recall</p><h2 id="recent-heading" tabindex="-1">Recent conversions</h2></div>
+          <button type="button" id="clear-history" class="text-button" disabled>Clear history</button>
+        </header>
+        <p id="history-note" class="section-note">Only conversions you submit are saved.</p>
+        <p id="empty-history" class="empty">No recent conversions yet.</p>
+        <ol id="history-list" class="history-list" aria-label="Saved conversions"></ol>
+        <p id="history-status" class="section-note" role="status"></p>
+      </section>
+
+      <section id="reference" class="card reference" aria-labelledby="reference-heading">
+        <header class="card-heading">
+          <div><p class="eyebrow">04 / Anchors</p><h2 id="reference-heading">Reference readings</h2></div>
+          <a class="source-link" href="https://www.nist.gov/pml/owm/si-units-temperature">NIST ↗</a>
+        </header>
+        <p class="section-note">Load a reference and choose a target scale.</p>
+        <div class="reference-list">
+          <button type="button" class="anchor" data-value="0" data-scale="C" disabled>
+            <span class="anchor-mark cold"></span><span>Water freezes*</span><b>0 °C</b>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="anchor" data-value="20" data-scale="C" disabled>
+            <span class="anchor-mark mild"></span><span>Room reference</span><b>20 °C</b>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="anchor" data-value="100" data-scale="C" disabled>
+            <span class="anchor-mark warm"></span><span>Water boils*</span><b>100 °C</b>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="reference-note">*Nominal water references at standard atmospheric pressure.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <span><b>Degree Desk</b> / Temperature workbench</span>
+    <span>No account · No analytics · No readings uploaded</span>
+  </footer>
+</body>
+</html>

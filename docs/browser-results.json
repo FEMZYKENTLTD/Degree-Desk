@@ -1,0 +1,90 @@
+{
+  "chromium": {
+    "engineVersion": "159.0.8154.6",
+    "knownAnswerCases": 12,
+    "invalidCases": 10,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "keyboardSubmit": "pass",
+    "swapUsesUnroundedValue": "pass",
+    "historyAndPresets": "pass",
+    "historyWithoutStorage": "pass",
+    "clipboardPermissionGranted": "pass",
+    "clipboardPermissionDenied": "pass",
+    "javascriptDisabled": "pass",
+    "mainBrowserPageErrors": [],
+    "mainBrowserExternalRequests": [],
+    "axe": {
+      "reading": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "difference": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "invalid": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    }
+  },
+  "firefox": {
+    "engineVersion": "159.0",
+    "knownAnswerCases": 12,
+    "invalidCases": 10,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "keyboardSubmit": "pass",
+    "swapUsesUnroundedValue": "pass",
+    "historyAndPresets": "pass",
+    "historyWithoutStorage": "pass",
+    "clipboardPermissionGranted": "not tested",
+    "clipboardPermissionDenied": "pass",
+    "javascriptDisabled": "pass",
+    "mainBrowserPageErrors": [],
+    "mainBrowserExternalRequests": [],
+    "axe": {
+      "reading": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "difference": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      },
+      "invalid": {
+        "version": "4.10.3",
+        "violations": [],
+        "incomplete": [
+          "color-contrast"
+        ]
+      }
+    }
+  }
+}
